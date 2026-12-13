@@ -33,9 +33,10 @@ Before editing, check findings and proposed fixes against these **mandatory revi
 
 - The same business rule fails in **2 consecutive rounds**, even with different symptoms.
 - The same subsystem produces a new confirmed defect in **3 consecutive rounds**.
+- After an architecture review chooses a local fix, the **next round** confirms a defect with the **same root cause**. Treat the previous decision as insufficient and reassess the design. Choose another local fix only if you document new evidence explaining why the previous fix fell short and how the proposed fix covers all equivalent paths.
 - A fix causes a related regression, multiple modules decide the same business fact, or successive patches add exceptions to the same decision. Assess these immediately.
 
-Log each round's failures, affected paths and fix outcomes. Count each rule and subsystem once per round, even across file moves. A gap resets its streak.
+Log each round's failures, root causes, affected paths and fix outcomes. Count each rule and subsystem once per round, even across file moves. A gap resets its streak.
 
 When triggered, pause affected edits and tell the user why. Trace the rule's owner and affected paths. Compare a local fix with a concrete refactor for correctness, recurrence risk, complexity and scope. Record the decision and evidence before proceeding. If choosing a local fix, explain how it covers equivalent paths. Reassess when the plan or evidence changes. A design concern alone does not justify edits.
 

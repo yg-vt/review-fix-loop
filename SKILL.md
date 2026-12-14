@@ -13,7 +13,7 @@ Use the requested comparison base or the original task baseline. For a branch or
 
 ## Review and repair
 
-Review the full requested change and trace affected callers and contracts. Prioritize findings supported by evidence and a credible impact. Group them by root cause and keep independent issues out of the patch.
+Review the full requested change and trace affected callers and contracts. Prioritize findings supported by evidence and a credible impact. Group findings by root cause. Fix every confirmed defect in scope, even if the defects are independent. Leave unrelated pre-existing issues untouched.
 
 Fix the cause across affected paths in scope. If a defect recurs or fixes keep adding exceptions, reassess where the rule belongs and whether a simpler design would resolve it. When previously independent flows begin sharing state, trace ownership, readers and writers. Consider whether narrower ownership or removing an intermediary would simplify the design. Preserve intended behavior and external contracts.
 
@@ -23,4 +23,6 @@ Reproduce failures when practical. Add regression coverage where it distinguishe
 
 After edits, review the affected paths and interactions with earlier fixes. Expand the review when evidence warrants it or the user requests a full pass. Reuse passing checks that still cover the final state.
 
-Finish with a read-only review against the original goal and baseline. Stop when the agreed scope is complete and applicable checks pass. If a blocker remains, try viable alternatives, finish independent work and identify the specific gap. Report material findings, fixes, verification and remaining risks in the user's language.
+Perform a final read-only review against the original goal and baseline. If it confirms an unresolved defect in scope, return to repair, rerun affected checks and repeat the final review. Report success only when the agreed scope is complete, all confirmed in-scope defects are resolved and applicable checks pass.
+
+If blocked, try viable alternatives and finish independent work. If the blocker persists, explain what remains unresolved and why. Report material findings, fixes, verification and remaining risks in the user's language.

@@ -15,7 +15,7 @@ Use the requested comparison base or the original task baseline. For a branch or
 
 Review the full requested change and trace affected callers and contracts. Prioritize findings supported by evidence and a credible impact. Group them by root cause and keep independent issues out of the patch.
 
-Fix the cause across affected paths in scope. If a defect recurs or fixes keep adding exceptions, reassess where the rule belongs and whether a simpler design would resolve it. Preserve intended behavior and external contracts.
+Fix the cause across affected paths in scope. If a defect recurs or fixes keep adding exceptions, reassess where the rule belongs and whether a simpler design would resolve it. When previously independent flows begin sharing state, trace ownership, readers and writers. Consider whether narrower ownership or removing an intermediary would simplify the design. Preserve intended behavior and external contracts.
 
 Reproduce failures when practical. Add regression coverage where it distinguishes the defect from the intended behavior. Run required project checks and verify the affected behavior. Never weaken checks to pass.
 
